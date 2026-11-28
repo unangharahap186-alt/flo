@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Flo — Fast Link Online | Katalog Deeplink Paket Internet Semua Operator</title>
+<meta name="description" content="Flo (Fast Link Online): katalog pribadi berisi link cepat ke paket-paket internet dari semua operator. Klik deeplink-nya, langsung kebuka halaman belinya di aplikasi resmi operatornya. Bagian Smartfren sudah terisi 5 paket, plus eSIM StarHub Singapura yang dibeli lewat Trip.com." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fafafa; --surface:#ffffff; --surface2:#f4f4f4; --ink:#141414; --muted:#5c5c5c;
+    --line:#e3e3e3; --brand:#141414; --brand-dark:#000000; --brand-soft:#f0f0f0;
+    --gold:#141414; --gold-soft:#f0f0f0; --blue:#404040; --blue-soft:#f0f0f0;
+    --sf:#6d28d9; --sf-dark:#5b21b6; --sf-soft:#ede9fe;
+    --trip:#1668d2; --trip-dark:#0f56b3; --trip-soft:#e3eefc;
+    --hero-bg:#111111; --radius:14px;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101011; --surface:#1a1a1c; --surface2:#26262a; --ink:#f4f4f5; --muted:#a8a8ae;
+      --line:#303034; --brand:#f4f4f5; --brand-dark:#ffffff; --brand-soft:#26262a;
+      --gold:#f4f4f5; --gold-soft:#26262a; --blue:#d4d4d8; --blue-soft:#26262a;
+      --sf:#a78bfa; --sf-dark:#c4b5fd; --sf-soft:#2c1a56;
+      --trip:#8dbcff; --trip-dark:#bcd8ff; --trip-soft:#152c47;
+      --hero-bg:#000000;
+      color-scheme:dark;
+    }
+    .buy{color:#20103f}
+    a.buy-trip{color:#0b1c33}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media(max-width:900px){html{scroll-padding-top:132px}}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;min-height:44px}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--brand);flex:none}
+  .logo em{font-style:normal;color:var(--brand)}
+  .logo .tagline{font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+  .hero .tagline{margin:0 0 8px;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .b-op{background:var(--sf-soft);color:var(--sf)}
+  nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+  nav.main a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:10px 10px;border-radius:9px;display:inline-flex;align-items:center;min-height:44px}
+  nav.main a:hover{color:var(--ink);background:var(--surface2)}
+  .hero{background:var(--hero-bg);color:#fff;padding:34px 0 30px}
+  .hero h1{font-size:clamp(1.55rem,5.4vw,2.5rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;font-weight:800}
+  .hero p{margin:0 0 18px;font-size:1rem;opacity:.94;max-width:640px}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+  .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:10px 14px;min-width:104px}
+  .hstat b{display:block;font-size:1.15rem;line-height:1.2}
+  .hstat span{font-size:.78rem;opacity:.9}
+  .notice{margin-top:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 14px;font-size:.86rem}
+  .notice b{font-weight:700}
+  section{padding:30px 0 6px}
+  h2{font-size:1.32rem;letter-spacing:-.015em;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:.95rem;max-width:680px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .fbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:44px}
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .fbtn .cnt{opacity:.65;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:9px}
+  .card.hidden{display:none}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:999px;text-transform:uppercase}
+  .b-5g{background:var(--brand-soft);color:var(--brand)}
+  .b-4g{background:var(--blue-soft);color:var(--blue)}
+  .b-loyal{background:var(--gold-soft);color:var(--gold)}
+  .b-warn{background:#262626;color:#fff}
+  .card h3{margin:0;font-size:1.04rem;line-height:1.35;font-weight:700}
+  .card .desc{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+  .price{font-size:1.28rem;font-weight:800;letter-spacing:-.01em}
+  .price .per{font-size:.82rem;color:var(--muted);font-weight:600}
+  .poin{font-size:1.15rem;font-weight:800;color:var(--gold)}
+  .buy{margin-top:4px;background:var(--sf);color:#fff;border:0;border-radius:11px;font:inherit;font-weight:800;font-size:.95rem;padding:12px 16px;cursor:pointer;width:100%;min-height:48px}
+  .buy:hover{background:var(--sf-dark)}
+  .infobox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .infobox h3{margin:16px 0 6px;font-size:1rem}
+  .infobox h3:first-child{margin-top:0}
+  .infobox p{margin:0 0 10px;color:var(--muted);font-size:.94rem}
+  .infobox p b{color:var(--ink)}
+  .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .radios{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .radios label{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:48px}
+  .radios input{width:19px;height:19px;accent-color:var(--sf)}
+  .prefix{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;word-break:break-all;color:var(--muted);margin-bottom:10px}
+  .tool input[type="text"]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+  .tool .hint{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+  .tool .hint code{background:var(--surface2);padding:1px 6px;border-radius:5px;font-size:.8rem}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:9px}
+  summary{cursor:pointer;font-weight:700;font-size:.96rem;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.25rem;color:var(--brand);font-weight:800;flex:none}
+  details[open ] summary::after{content:"–"}
+  details .a{padding:0 16px 15px;color:var(--muted);font-size:.93rem}
+  details .a p{margin:0}
+  .disclaimer{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:.92rem;color:var(--muted)}
+  .disclaimer h2{color:var(--ink)}
+  .disclaimer p{margin:0 0 10px}
+  .disclaimer b{color:var(--ink)}
+  footer{padding:30px 0 44px;color:var(--muted);font-size:.85rem;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#1c1917;color:#fff;padding:13px 18px;border-radius:12px;font-size:.9rem;font-weight:600;z-index:99;transition:transform .3s ease;max-width:min(92vw,460px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .toast.show{transform:translate(-50%,0)}
+  .hero a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .personal-note{margin-top:14px;background:#fff;color:#1c1917;border-radius:12px;padding:13px 15px;font-size:.9rem}
+  .personal-note b{font-weight:800}
+  .personal-note a{color:#141414;font-weight:700}
+  .esim-panel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--trip);border-radius:18px;padding:24px 20px}
+  .esim-panel h2{color:var(--ink)}
+  .esim-panel .sub{color:var(--muted)}
+  .esim-card{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
+  .esim-card h3{margin:0;font-size:1.08rem;line-height:1.35;font-weight:700;color:var(--ink)}
+  .esim-card .desc{margin:0;color:var(--muted);font-size:.9rem}
+  .esim-card .desc b{color:var(--ink)}
+  .esim-price{font-size:1.3rem;font-weight:800;color:var(--trip);letter-spacing:-.01em}
+  .esim-price .per{font-size:.82rem;color:var(--muted);font-weight:600}
+  .b-trip{background:var(--trip-soft);color:var(--trip)}
+  .b-esim{background:var(--surface);color:var(--muted)}
+  .reqs{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .reqs li{color:var(--muted);font-size:.88rem;padding-left:22px;position:relative}
+  .reqs li::before{content:"—";position:absolute;left:2px;color:var(--trip);font-weight:800}
+  .reqs li b{color:var(--ink)}
+  a.buy-trip{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--trip);color:#fff}
+  a.buy-trip:hover{background:var(--trip-dark)}
+  .esim-fine{margin:12px 0 0;color:var(--muted);font-size:.82rem}
+  .contact-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .contact-box p{margin:0 0 10px;color:var(--muted);font-size:.94rem}
+  .contact-box p b{color:var(--ink)}
+  .mailbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;font-size:.95rem;border-radius:11px;padding:12px 18px;min-height:48px;word-break:break-all}
+  @media (prefers-reduced-motion: reduce){.toast{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#atas"><span class="dot"></span><em>Flo</em> <span class="tagline">Fast Link Online</span></a>
+    <nav class="main" aria-label="Menu utama">
+      <a href="#daftar-paket">Daftar Paket</a>
+      <a href="#esim">eSIM Luar Negeri</a>
+      <a href="#alat">Buka Deep Link</a>
+      <a href="#faq">Tanya Jawab</a>
+      <a href="#ketentuan">Ketentuan</a>
+      <a href="#penafian">Penafian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="atas">
+  <div class="wrap">
+    <p class="tagline">FLO · Fast Link Online</p>
+    <h1>Flo — Katalog Link Cepat Paket Internet</h1>
+    <p><b>Flo</b> itu tempatnya link cepat (deeplink) ke paket-paket internet dari <b>semua operator</b> — bukan cuma satu. Banyak paket promo / segmentasi khusus yang <b>nggak nongol di katalog biasa</b> aplikasi operatornya, dan cuma bisa dibeli kalau kamu punya deeplink-nya. Di sini link-link itu dikumpulin jadi satu tempat: tinggal klik, langsung kebuka halaman belinya di aplikasi resmi operatornya. Urusan bayar &amp; aktivasi tetap 100% di aplikasi resmi, bukan di sini. Penting: <b>Flo sendiri nggak jualan paket</b> — Flo cuma ngumpulin link-linknya jadi satu biar gampang dicari dan diklik. Untuk sekarang, bagian <b>Smartfren</b> yang sudah terisi, plus satu eSIM luar negeri dari Trip.com — operator lain menyusul.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>5 paket</b><span>sudah terisi (Smartfren)</span></div>
+      <div class="hstat"><b>5 deeplink</b><span>semuanya aktif</span></div>
+      <div class="hstat"><b>Mulai 1 poin</b><span>buat paket loyalty</span></div>
+    </div>
+    <div class="personal-note"><b>Ini katalog pribadi</b> — Flo dikelola <b>satu orang</b>, bukan perusahaan, bukan toko, dan bukan afiliasi resmi operator mana pun. Isinya cuma catatan link yang dikumpulin sendiri. Kalau kamu tahu ada paket / link yang bisa ditambah, nemu yang salah, atau ada yang mau dikasih tahu, silakan hubungi pemiliknya di <a href="mailto:unangharahap186@gmail.com">unangharahap186@gmail.com</a>.</div>
+    <div class="notice"><b>Cara tombol di halaman ini bekerja:</b> sentuhan <b>pertama</b> pada tombol beli selama satu sesi akan membuka tab Shopee berisi <b>Kartu Perdana Smartfren 12GB ON Terus 1 Tahun</b> dari toko opaanlp. Sesudah itu, tombol yang sama mengarah ke tujuan paketnya. Menutup lalu membuka lagi browser berarti sesi baru, jadi pola klik pertamanya berulang.</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="daftar-paket">
+    <h2>Daftar Paket — Smartfren</h2>
+    <p class="sub">Flo itu katalog all-rounder buat semua operator, dan Smartfren adalah operator pertama yang katalognya sudah terisi: 5 paket, kelimanya sudah ada deeplink-nya — tinggal klik tombolnya buat langsung kebuka di MySF. Dua paket dibeli pakai rupiah, tiga sisanya ditukar pakai SmartPoin. Paket-paket ini memang nggak gampang ditemuin dari menu biasa MySF, makanya butuh deeplink langsung.</p>
+
+    <div class="filters" role="group" aria-label="Filter paket">
+      <button class="fbtn" data-filter="all" aria-pressed="true">Semua <span class="cnt">5</span></button>
+      <button class="fbtn" data-filter="5g" aria-pressed="false">5G <span class="cnt">3</span></button>
+      <button class="fbtn" data-filter="4g" aria-pressed="false">4G <span class="cnt">3</span></button>
+      <button class="fbtn" data-filter="loyal" aria-pressed="false">Loyalty <span class="cnt">3</span></button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card" data-tags="5g pra">
+        <div class="badges"><span class="badge b-op">Smartfren</span><span class="badge b-5g">5G</span></div>
+        <h3>Unlimited 5G — 28 Hari (Rp40rb)</h3>
+        <p class="desc">Paket Unlimited 5G buat 28 hari di harga Rp40.000. Cek lagi harga dan ketentuan final yang tampil di MySF sebelum bayar, karena harga promo bisa berbeda per akun.</p>
+        <div class="price">Rp40.000 <span class="per">/ 28 hari</span></div>
+        <button class="buy" data-dest="mysf://mysf.id/buy:internet:volume:UNL40K28D5G_CLM">BELI DI MYSF</button>
+      </article>
+
+      <article class="card" data-tags="4g pra">
+        <div class="badges"><span class="badge b-op">Smartfren</span><span class="badge b-warn">FUP Kecil</span><span class="badge b-4g">4G</span></div>
+        <h3>Unlimited mySF Spesial</h3>
+        <p class="desc">Jatah hariannya 0,5 GB; melewati itu, kecepatan diturunkan menjadi 2 Mbps sampai jatahnya diperbarui pukul 00.00 WIB. Perhatikan baik-baik supaya nggak keliru ekspektasi.</p>
+        <div class="price">Rp45.000 <span class="per">/ 28 hari</span></div>
+        <button class="buy" data-dest="mysf://mysf.id/buy:internet:unlimited:UNLSSH28D">BELI DI MYSF</button>
+      </article>
+
+      <article class="card" data-tags="5g 4g pra loyal">
+        <div class="badges"><span class="badge b-op">Smartfren</span><span class="badge b-loyal">Loyalty · SmartPoin</span><span class="badge b-5g">5G</span><span class="badge b-4g">4G</span></div>
+        <h3>Unlimited YouTube &amp; TikTok — 7 Hari</h3>
+        <p class="desc">Tukar 1 SmartPoin untuk akses Unlimited YouTube &amp; TikTok selama 7 hari — nonton dan scroll tanpa memotong kuota utama.</p>
+        <div class="poin">1 Poin</div>
+        <button class="buy" data-dest="mysf://mysf.id/loyalty:reward-detail:67704">TUKAR DI MYSF</button>
+      </article>
+
+      <article class="card" data-tags="4g pra loyal">
+        <div class="badges"><span class="badge b-op">Smartfren</span><span class="badge b-loyal">Loyalty · SmartPoin</span><span class="badge b-4g">4G</span></div>
+        <h3>Bonus 5GB + Masa Aktif 1 Tahun</h3>
+        <p class="desc">Penukaran poin yang memperpanjang umur nomor setahun penuh, ditambah kuota 5GB.</p>
+        <div class="poin">1 Poin</div>
+        <button class="buy" data-dest="mysf://mysf.id/loyalty:reward-detail:67668">TUKAR DI MYSF</button>
+      </article>
+
+      <article class="card" data-tags="5g pra loyal">
+        <div class="badges"><span class="badge b-op">Smartfren</span><span class="badge b-loyal">Loyalty · SmartPoin</span><span class="badge b-5g">5G</span></div>
+        <h3>Bonus 50GB 5G + Masa Aktif 1 Tahun</h3>
+        <p class="desc">Penukaran poin yang memperpanjang umur nomor setahun penuh, dibarengi kuota 50GB khusus jaringan 5G.</p>
+        <div class="poin">1 Poin</div>
+        <button class="buy" data-dest="mysf://mysf.id/loyalty:reward-detail:67649">TUKAR DI MYSF</button>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="esim">
+    <div class="esim-panel">
+      <h2>eSIM &amp; Paket Luar Negeri</h2>
+      <p class="sub">Kategori ini beda sendiri: bukan deeplink aplikasi operator lokal, melainkan eSIM luar negeri yang belinya lewat Trip.com. Penandanya aksen <b>biru Trip.com</b> — beda dari penanda <b>ungu Smartfren</b> di atas — supaya kategorinya langsung kelihatan.</p>
+      <article class="esim-card">
+        <div class="badges"><span class="badge b-trip">Trip.com</span><span class="badge b-esim">eSIM · StarHub</span><span class="badge b-esim">Data Only</span></div>
+        <h3>StarHub Tourist eSIM Data Only Lite — Singapura</h3>
+        <p class="desc">eSIM turis dari StarHub (operator resmi Singapura) yang lagi ramai diburu: kuota lokal Singapura 300 GB, dan yang kepake dari Indonesia adalah kuota <b>roaming Asia Tenggara 200 GB</b> — berlaku di Indonesia, Malaysia, Thailand, Vietnam, dan Filipina. Hitungan kasarnya sekitar <b>Rp390/GB</b>. Harga di bawah ini harga promo Trip.com dan <b>bisa berubah sewaktu-waktu</b> — selalu cek harga final di Trip.com sebelum bayar.</p>
+        <div class="esim-price">Rp78.770–79.000 <span class="per">/ 30 hari · harga promo Trip.com</span></div>
+        <ul class="reqs">
+          <li><b>Data-only:</b> nggak ada nomor, nggak bisa telepon / SMS / terima OTP — kartu +62 kamu tetap dipakai buat OTP, eSIM ini cuma buat data (Dual SIM).</li>
+          <li><b>Wajib paspor aktif</b> buat verifikasi eKYC — KTP nggak bisa. 1 paspor maksimal 3 kartu turis.</li>
+          <li><b>HP harus support eSIM:</b> cek di dial <b>*#06#</b>, harus muncul kode EID 32 digit.</li>
+          <li><b>Wajib nyalain Data Roaming</b> di profil eSIM-nya, kalau nggak internetnya nggak jalan.</li>
+          <li><b>Voucher harus diaktivasi 18–21 hari sejak beli</b>, dan paketnya sekali pakai untuk 30 hari — habis masa aktifnya, beli voucher baru lagi.</li>
+        </ul>
+        <a class="buy buy-trip" href="https://www.trip.com/things-to-do/detail/96680330/" target="_blank" rel="noopener">LIHAT DI TRIP.COM</a>
+        <p class="esim-fine">Tombol ini membuka halaman produk StarHub eSIM di Trip.com di tab baru — pembelian, pembayaran, dan aktivasinya semua di Trip.com &amp; StarHub, bukan di Flo dan bukan di MySF.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="alat">
+    <h2>Buka Deep Link Punyamu Sendiri</h2>
+    <p class="sub">Alat ini khusus buat deep link Smartfren (<i>mysf://</i>). Kalau kamu sudah memegang kode paket atau deep link Smartfren sendiri, masukkan di sini untuk langsung membukanya di MySF. Alat ini tidak menyimpan apa pun.</p>
+    <div class="tool">
+      <div class="radios" role="radiogroup" aria-label="Mode deep link">
+        <label><input type="radio" name="mode" value="code" checked /> Cukup Kode Paket</label>
+        <label><input type="radio" name="mode" value="full" /> Link Utuh</label>
+      </div>
+      <div class="prefix" id="prefixBox">mysf://mysf.id/buy:internet:volume:</div>
+      <input type="text" id="linkInput" placeholder="Tulis kodenya, misalnya UNL28D5G" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <p class="hint" id="modeHint">Pada mode kode, tuliskan kodenya saja — misalnya <code>UNL28D5G</code> — karena bagian awal <code>mysf://mysf.id/buy:internet:volume:</code> akan disambungkan secara otomatis.</p>
+      <button class="buy" id="openLinkBtn" type="button">BUKA DI MYSF</button>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Tanya Jawab</h2>
+    <p class="sub">Hal-hal yang paling kerap ditanyakan seputar halaman ini.</p>
+
+    <details><summary>Flo itu apa sih?</summary><div class="a"><p>Flo itu singkatan dari <b>Fast Link Online</b> — <b>katalog pribadi</b> link cepat ke paket-paket internet dari semua operator, bukan cuma satu. Katalog ini <b>dikelola satu orang</b> — bukan perusahaan, bukan toko, dan bukan afiliasi resmi operator mana pun. Idenya simpel: paket-paket yang susah ditemuin di katalog biasa aplikasi operatornya dikumpulin deeplink-nya di sini, jadi tinggal klik dan langsung kebuka halaman belinya di aplikasi resmi operatornya. Untuk sekarang bagian Smartfren yang sudah terisi, plus satu eSIM luar negeri dari Trip.com; operator lain menyusul.</p></div></details>
+
+    <details><summary>Paket apa saja yang ada di katalog ini?</summary><div class="a"><p>Saat ini ada 5 paket Smartfren: Unlimited 5G 28 Hari Rp40.000, Unlimited mySF Spesial 28 Hari Rp45.000, plus tiga paket loyalty 1 SmartPoin — Unlimited YouTube &amp; TikTok 7 Hari, Bonus 5GB + Masa Aktif 1 Tahun, dan Bonus 50GB 5G + Masa Aktif 1 Tahun. Kelimanya sudah ada deeplink-nya di halaman ini. Di luar itu ada satu eSIM luar negeri: StarHub Tourist eSIM Data Only Lite dari Trip.com, di bagian “eSIM &amp; Paket Luar Negeri”.</p></div></details>
+
+    <details><summary>eSIM StarHub di Trip.com itu syaratnya apa aja?</summary><div class="a"><p>Tiga syarat utamanya: <b>paspor aktif</b> (buat verifikasi eKYC — KTP nggak bisa), <b>HP yang support eSIM</b> (cek <i>*#06#</i>, harus ada kode EID), dan <b>Data Roaming dinyalakan</b>. eSIM ini data-only — nggak ada nomor, telepon, SMS, atau OTP. Vouchernya harus diaktivasi 18–21 hari sejak beli dan berlaku sekali pakai 30 hari. Harganya harga promo Trip.com, bisa berubah — cek lagi di Trip.com sebelum bayar.</p></div></details>
+
+    <details><summary>Ada paket yang harusnya ditambah / dikoreksi — hubungi ke mana?</summary><div class="a"><p>Karena ini katalog pribadi, silakan email langsung ke pemiliknya di <a href="mailto:unangharahap186@gmail.com"><b>unangharahap186@gmail.com</b></a> — misalnya kalau kamu tahu paket atau link yang layak ditambah, nemu harga / keterangan yang sudah berubah, atau ada link yang mati.</p></div></details>
+
+    <details><summary>Kenapa paketnya disebut “rahasia”?</summary><div class="a"><p>Karena paket-paket ini nggak muncul di katalog biasa aplikasi operatornya — dalam hal ini MySF. Ini paket promo / segmentasi khusus yang cuma bisa diakses kalau kamu membuka deeplink langsungnya — dan link-link itulah yang kami kumpulin di sini.</p></div></details>
+
+    <details><summary>Apa itu FUP di paket mySF Spesial?</summary><div class="a"><p>FUP (Fair Usage Policy) itu batas pemakaian wajar harian. Di mySF Spesial, jatah hariannya 0,5 GB — lewat dari itu kecepatan turun ke 2 Mbps sampai jatahnya diperbarui pukul 00.00 WIB.</p></div></details>
+
+    <details><summary>Apakah pembayaran dilakukan di halaman ini?</summary><div class="a"><p>Tidak. Flo cuma katalog deeplink. Seluruh proses — membayar, menukar poin, mengaktifkan — berlangsung di dalam aplikasi resmi operatornya; untuk paket Smartfren, di aplikasi MySF. Halaman ini tidak memproses pembayaran dalam bentuk apa pun.</p></div></details>
+
+    <details><summary>Paket loyalty itu dibeli pakai apa?</summary><div class="a"><p>Pakai SmartPoin, bukan rupiah. Tiga paket loyalty di halaman ini masing-masing ditukar dengan 1 SmartPoin di MySF. Pastikan poin kamu cukup di aplikasi sebelum menukar.</p></div></details>
+
+    <details><summary>Bolehkah membukanya dari komputer?</summary><div class="a"><p>Katalognya dapat dibaca dari perangkat mana saja. Hanya saja deep link <i>mysf://</i> baru bekerja pada ponsel yang memasang aplikasi MySF; di komputer, tautan semacam itu tidak membuka apa-apa. Jadi, untuk membeli, bukalah halaman ini dari ponselmu.</p></div></details>
+
+    <details><summary>Ke mana menghubungi operator?</summary><div class="a"><p>Untuk urusan nomor dan layanan, gunakan kanal resmi operator masing-masing — buat Smartfren, lewat aplikasi MySF atau call center mereka.</p></div></details>
+  </section>
+
+  <section id="ketentuan">
+    <h2>Cara Kerja &amp; Ketentuan (ToS)</h2>
+    <p class="sub">Biar nggak salah paham — ini penjelasan santai soal Flo ini sebenarnya ngapain, dan paket-paketnya cara kerjanya gimana.</p>
+    <div class="infobox">
+      <h3>1. Flo cuma katalog pribadi &amp; kumpulan link, bukan toko</h3>
+      <p>Flo adalah <b>katalog pribadi</b> — <b>dikelola satu orang</b>, bukan perusahaan — yang <b>cuma mengumpulkan deeplink paket internet dari berbagai operator</b> dalam satu tempat: nama paket, harga, masa aktif, FUP, plus link langsungnya. Tujuannya satu: biar link-link itu gampang dicari dan diklik, nggak usah berburu satu-satu. Flo <b>bukan toko, bukan penjual paket, bukan yang bikin paketnya</b>, dan <b>bukan milik / afiliasi resmi operator mana pun</b>. Anggap aja kayak buku catatan link — kamu cari &amp; bandingkan di sini, klik deeplink-nya, belinya tetap di aplikasi resmi operatornya (buat Smartfren, di aplikasi MySF). Paket-paket di sini disebut “rahasia” karena memang nggak muncul di katalog biasa aplikasi operatornya dan cuma bisa diakses lewat link langsung kayak gini. Untuk sekarang, bagian Smartfren yang sudah terisi, plus satu eSIM luar negeri dari Trip.com. Kalau ada paket / link yang menurutmu bisa ditambah, ada yang perlu dikoreksi, atau ada yang mau dikasih tahu, hubungi pemiliknya di <a href="mailto:unangharahap186@gmail.com"><b>unangharahap186@gmail.com</b></a>.</p>
+      <h3>2. Internetnya ngapain aja? Maksudnya paketnya cara kerjanya gimana</h3>
+      <p>Paket-paket di sini adalah paket data internet dari operator masing-masing — yang sudah terisi saat ini paket Smartfren. Setelah aktif di nomormu, kuota / akses unlimited-nya dipakai buat internetan seperti biasa: browsing, WhatsApp, YouTube, TikTok, media sosial, download, sampai hotspot ke perangkat lain — tergantung paketnya. Yang membedakan tiap paket adalah <b>masa aktifnya</b> (7 hari, 28 hari, setahun, dst.), <b>jaringannya</b> (4G / 5G), dan <b>FUP-nya</b> — batas pemakaian wajar harian sebelum kecepatan diturunkan. Contoh paling gampang: Unlimited mySF Spesial itu FUP-nya cuma 0,5 GB per hari, lewat dari itu kecepatan turun ke 2 Mbps sampai reset jam 00.00 WIB. Jadi “unlimited” di sini bukan berarti tanpa aturan sama sekali — tetap ada batas hariannya, cuma besar-kecilnya beda-beda per paket.</p>
+      <h3>3. Klik pertama = Shopee dulu, klik berikutnya baru ke MySF</h3>
+      <p>Di satu sesi browser, <b>klik pertama</b> kamu di tombol beli akan membuka link Shopee affiliate dulu di tab baru — itu cara situs ini dapat komisi kecil, tanpa nambah harga buat kamu. <b>Klik berikutnya di sesi yang sama</b> langsung membuka paketnya di aplikasi MySF. Kalau browser / tab ditutup lalu dibuka lagi, itu dihitung sesi baru, jadi klik pertamanya balik ke Shopee lagi. Ini kami tulis terbuka supaya nggak ada yang kaget.</p>
+      <h3>4. Tombol paket membuka deeplink ke aplikasi MySF resmi</h3>
+      <p>Tombol di setiap paket membuka deeplink <b><i>mysf://</i></b> yang langsung mengarah ke halaman beli / tukar paket itu di <b>aplikasi MySF resmi</b>. Pastikan aplikasi MySF sudah terpasang di HP kamu — deeplink ini nggak akan jalan normal di PC / laptop. <b>Semua pembayaran dan aktivasi paket 100% terjadi di dalam aplikasi MySF</b>, bukan di situs ini. Situs ini nggak memproses pembayaran, nggak minta nomor HP, dan nggak minta data login.</p>
+      <h3>5. Harga &amp; FUP bisa berubah — cek lagi di MySF sebelum bayar</h3>
+      <p>Harga, FUP, bonus, dan ketersediaan paket <b>bisa berubah sewaktu-waktu</b> mengikuti kebijakan Smartfren, dan bisa beda per nomor / per akun. Jadi sebelum bayar, <b>selalu cek lagi nama paket, harga, dan FUP yang tampil di aplikasi MySF</b> — angka di MySF-lah yang berlaku, bukan angka di situs ini kalau sampai beda.</p>
+      <h3>6. Paket loyalty ditukar pakai SmartPoin, bukan rupiah</h3>
+      <p>Paket berlabel <b>Loyalty · SmartPoin</b> nggak dibeli pakai uang — ditukar pakai <b>SmartPoin</b> di MySF. Di halaman ini ketiganya cukup ditukar dengan 1 poin. Pastikan poin kamu cukup di aplikasi sebelum menukar.</p>
+      <h3>7. Bagian eSIM luar negeri belinya di Trip.com</h3>
+      <p>Paket di bagian <b>eSIM &amp; Paket Luar Negeri</b> — saat ini StarHub Tourist eSIM Data Only Lite — <b>nggak dibeli lewat deeplink aplikasi operator</b>, melainkan lewat <b>Trip.com</b>: tombolnya membuka halaman produknya di Trip.com di tab baru, dan pembelian, pembayaran, sampai aktivasinya berlangsung di sana dan di StarHub. Syaratnya beda dari paket lokal: <b>wajib paspor aktif</b> buat verifikasi eKYC, HP harus support eSIM, Data Roaming wajib dinyalakan, dan vouchernya harus diaktivasi 18–21 hari sejak beli. Harga yang tampil di sini harga promo Trip.com yang <b>bisa berubah sewaktu-waktu</b> — yang berlaku adalah harga di Trip.com saat kamu transaksi.</p>
+      <h3>8. Untuk pemakaian pribadi saja</h3>
+      <p>Katalog ini dibuat <b>untuk pemakaian pribadi saja</b> — buat catatan dan keperluan sendiri, bukan untuk disebarluaskan secara komersial. Isinya <b>nggak boleh disalin, diperjualbelikan, atau dipakai ulang</b> untuk keperluan apa pun tanpa izin pemiliknya. Kalau kamu kebetulan sampai ke halaman ini, pakai seperlunya buat diri sendiri aja ya.</p>
+    </div>
+  </section>
+
+  <section id="penafian">
+    <div class="disclaimer">
+      <h2>Penafian</h2>
+      <p><b>Flo TIDAK terafiliasi dengan apa pun.</b> Flo <b>murni katalog pribadi (pure pribadi)</b> — dikelola satu orang, tanpa hubungan resmi, kerja sama, atau afiliasi dalam bentuk apa pun dengan pihak mana pun yang disebut di situs ini: <b>bukan</b> afiliasi Smartfren / PT Smartfren Telecom Tbk, <b>bukan</b> afiliasi Trip.com, <b>bukan</b> afiliasi StarHub, <b>bukan</b> afiliasi Shopee, dan <b>bukan</b> afiliasi operator atau perusahaan mana pun lainnya. Nama “Smartfren”, “MySF”, “StarHub”, “Trip.com”, “Shopee”, dan nama-nama paket yang disebutkan adalah merek kepunyaan pemiliknya masing-masing, dan di sini hanya dipakai untuk menunjuk paket / layanan yang dirujuk.</p>
+      <p>Isi halaman ini merupakan <b>katalog deeplink</b> yang disusun dan ditulis sendiri oleh pemiliknya — bukan toko, bukan penjual paket, bukan jalur penjualan resmi, dan bukan pula perwakilan operator mana pun. Flo cuma mengumpulkan link; setiap transaksi dituntaskan <b>sepenuhnya di aplikasi / platform resmi penjualnya</b> — untuk paket Smartfren di aplikasi MySF resmi, untuk eSIM StarHub di Trip.com.</p>
+      <p>Harga, jatah FUP, maupun ketersediaan paket dapat berubah kapan saja mengikuti kebijakan Smartfren. <b>Periksa kembali nama paket, harga, dan FUP di MySF sebelum membayar. Segala risiko pemakaian berada pada pengguna sendiri.</b></p>
+      <p>Mengenai klik pertama yang menuju Shopee: halaman ini memang memasang tautan afiliasi Shopee pada klik pertama tombol beli dalam satu sesi, dan hal itu kami umumkan secara terbuka di bagian atas halaman.</p>
+      <p><b>Untuk pemakaian pribadi.</b> Situs dan seluruh isinya dibuat untuk pemakaian pribadi saja, bukan untuk disebarluaskan secara komersial. Dilarang menyalin, memperjualbelikan, atau memakai ulang isi halaman ini — termasuk daftar paket dan deeplink-nya — tanpa izin pemilik.</p>
+      <p>Paket, harga, dan FUP yang tampil di sini bisa berubah sewaktu-waktu mengikuti kebijakan Smartfren. <b>Selalu cek lagi di aplikasi MySF sebelum bayar</b> — yang berlaku adalah info yang tampil di MySF saat kamu transaksi.</p>
+      <p>Kontak pengelola situs: <a href="mailto:unangharahap186@gmail.com"><b>unangharahap186@gmail.com</b></a> — lihat juga bagian <b>Hubungi Kami</b> di bawah.</p>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <h2>Hubungi Kami</h2>
+    <p class="sub">Flo ini katalog pribadi — dikelola satu orang, jadi yang kamu hubungi ya pemiliknya langsung, bukan customer service perusahaan.</p>
+    <div class="contact-box">
+      <p>Ada <b>paket atau link yang bisa ditambah</b>? Nemu <b>harga / keterangan yang sudah berubah</b>, <b>link yang mati</b>, atau ada hal lain yang mau dikasih tahu soal katalog ini? Silakan email ke:</p>
+      <a class="mailbtn" href="mailto:unangharahap186@gmail.com">unangharahap186@gmail.com</a>
+      <p style="margin-top:12px">Catatan: email ini buat urusan katalog Flo aja. Buat urusan nomor, paket yang sudah dibeli, atau kendala layanan, tetap hubungi kanal resmi operator / platform tempat kamu beli (MySF, Trip.com, dan sebagainya).</p>
+    </div>
+  </section>
+
+  <footer>
+    Flo — Fast Link Online. Katalog pribadi deeplink paket internet semua operator — dikelola perorangan, bukan situs resmi operator mana pun. Pembelian hanya berlangsung di aplikasi / platform resmi penjualnya.<br />
+    Saran, koreksi, atau tambahan paket: <a href="mailto:unangharahap186@gmail.com">unangharahap186@gmail.com</a><br />
+    Untuk pemakaian pribadi saja — tidak untuk disebarluaskan secara komersial.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var topbar = document.querySelector(".topbar");
+  function syncScrollPad(){
+    if (!topbar) return;
+    document.documentElement.style.scrollPaddingTop = (topbar.offsetHeight + 14) + "px";
+  }
+  syncScrollPad();
+  window.addEventListener("resize", syncScrollPad);
+  window.addEventListener("load", syncScrollPad);
+
+  var SHOPEE = "https://s.shopee.co.id/9pgEUqzFC2";
+  var FLAG = "sf_shopee_first_click_done";
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 5200);
+  }
+
+  function go(dest){
+    var done = false;
+    try { done = sessionStorage.getItem(FLAG) === "1"; } catch(e) {}
+    if (!done) {
+      try { sessionStorage.setItem(FLAG, "1"); } catch(e) {}
+      window.open(SHOPEE, "_blank", "noopener");
+      toast("Shopee dibuka dulu untuk klik pertama sesi ini. Tekan lagi tombol yang sama untuk melanjutkan ke tujuan paketnya.");
+      return;
+    }
+    if (!dest) {
+      toast("Tujuan paketnya kosong. Coba lagi.");
+      return;
+    }
+    if (dest.indexOf("mysf://") === 0) {
+      window.location.href = dest;
+    } else {
+      window.open(dest, "_blank", "noopener");
+    }
+  }
+
+  var buys = document.querySelectorAll(".buy[data-dest]");
+  for (var i = 0; i < buys.length; i++) {
+    (function(btn){
+      btn.addEventListener("click", function(){
+        go(btn.getAttribute("data-dest"));
+      });
+    })(buys[i]);
+  }
+
+  var fbtns = document.querySelectorAll(".fbtn");
+  var cards = document.querySelectorAll("#grid .card");
+  for (var f = 0; f < fbtns.length; f++) {
+    (function(btn){
+      btn.addEventListener("click", function(){
+        for (var j = 0; j < fbtns.length; j++) fbtns[j].setAttribute("aria-pressed","false");
+        btn.setAttribute("aria-pressed","true");
+        var key = btn.getAttribute("data-filter");
+        for (var k = 0; k < cards.length; k++) {
+          var tags = (cards[k].getAttribute("data-tags") || "").split(" ");
+          var show = (key === "all") || tags.indexOf(key) !== -1;
+          cards[k].classList.toggle("hidden", !show);
+        }
+      });
+    })(fbtns[f]);
+  }
+
+  var PREFIX = "mysf://mysf.id/buy:internet:volume:";
+  var prefixBox = document.getElementById("prefixBox");
+  var input = document.getElementById("linkInput");
+  var hint = document.getElementById("modeHint");
+  var radios = document.querySelectorAll('input[name="mode"]');
+
+  function currentMode(){
+    for (var r = 0; r < radios.length; r++) if (radios[r].checked) return radios[r].value;
+    return "code";
+  }
+  function syncMode(){
+    if (currentMode() === "code") {
+      prefixBox.textContent = PREFIX;
+      prefixBox.style.display = "block";
+      input.placeholder = "Tulis kodenya, misalnya UNL28D5G";
+      hint.innerHTML = 'Pada mode kode, tuliskan kodenya saja — misalnya <code>UNL28D5G</code> — karena bagian awal <code>mysf://mysf.id/buy:internet:volume:</code> akan disambungkan secara otomatis.';
+    } else {
+      prefixBox.style.display = "none";
+      input.placeholder = "Tempel link utuhnya, misalnya mysf://mysf.id/buy:addon:unlimited_booster:ADDUNL2RB";
+      hint.innerHTML = 'Pada mode link utuh, tempelkan tautan <code>mysf://</code> secara lengkap, contohnya <code>mysf://mysf.id/buy:addon:unlimited_booster:ADDUNL2RB</code>.';
+    }
+  }
+  for (var m = 0; m < radios.length; m++) radios[m].addEventListener("change", syncMode);
+  syncMode();
+
+  document.getElementById("openLinkBtn").addEventListener("click", function(){
+    var val = input.value.trim();
+    if (!val) { toast("Kolomnya masih kosong — tuliskan dulu kode paket atau tempel deep link-nya."); input.focus(); return; }
+    var dest = (currentMode() === "code") ? PREFIX + val.replace(/\s+/g,"") : val;
+    if (dest.indexOf("mysf://") !== 0) { toast("Tautan itu tidak diawali mysf:// — periksa lagi tempelanmu."); return; }
+    go(dest);
+  });
+})();
+</script>
+</body>
+</html>
